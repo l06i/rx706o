@@ -113,14 +113,15 @@ Switches explained in [docs/performance.md](docs/performance.md) — includes `e
 
 See `patches/` folder for drop-in diffs.
 
-### 5. Xeon E5-2680 v4 + 12GB RAM specific
-Your CPU: 14C/28T Broadwell @ 2.4–3.3 GHz, AVX2 ✓, LGA2011-3 quad-channel. Low single-thread vs modern Ryzen.
+### 5. Xeon E5-2680 v4 + 12GB RAM — use all 28 threads (new!)
+Your CPU: 14C/28T Broadwell @ 2.4–3.3 GHz, AVX2 ✓. Stock VIctory uses 6 workers → your 22 other threads idle at 41% total.
 
-- **Thread pool = 28** to saturate all logical cores (vs 6-core default)
-- **NUMA-aware paging**: set `UVA` off, disable core parking — script does it
-- **Pagefile**: **System-managed on SSD**, min 16GB free — VIctory wants 20-24GB, you have 12GB physical → pagefile is lifeline. `Optimize-Windows.ps1` checks this.
-- **RAM watchdog**: launcher kills game before OOM (you have 12GB, not 32GB — *never* disable)
-- **DDR4**: ensure quad-channel — 3×4GB = single-channel penalty. Prefer 4×4GB (16GB) or 2×8GB. `Check-System.ps1` reports channel.
+- **New preset `cpu-max-14c`:** `work_pool=28`/`sync_pool=28` + `sharded_guards` + `multi_flight` + `list_pool/allocator_pool` → 65-85% total CPU, 51-63% GPU balanced (was 100/0). `powershell -ExecutionPolicy Bypass -File launcher/Apply-Preset.ps1 -Preset ultra-low-4gb -Preset cpu-max-14c`
+- **New launcher `scripts/Launch_CPU_MAX.bat`:** forces `start /affinity FFFFFFFF /high` so Windows can't park cores + gives high priority
+- **Optimize-Windows.ps1 (Admin):** Ultimate Performance + core parking OFF + PCI Link OFF so Xeon holds 3.3 GHz
+- **Pagefile:** System-managed on SSD, 16GB free — you have 12GB physical, game wants 20-24GB
+- **BIOS:** XMP ON, C-States C1 only, prefetchers ON — see `docs/cpu.md` for full Xeon tuning
+- **DDR4:** 3×4GB = degraded triple — prefer 4×4GB (16GB Quad) or 2×8GB Dual; `tools/Check-System.ps1` reports channel
 
 ### 6. AMD Driver tuning for Polaris 4GB
 Full guide: [docs/amd-driver-settings.md](docs/amd-driver-settings.md)
