@@ -1,0 +1,10 @@
+# rx706o preset: crowd-low — ghost town for max FPS
+# Further thins CPU crowd work via VICTORY_NPC_LOD + settings.xml 0.10 density
+# Merge: Apply-Preset.ps1 -Preset ultra-low-4gb -Preset cpu-max-14c -Preset crowd-low
+# Effect: street draws ~4.8k -> ~3.2k, street FPS ~3.1 -> ~4.5-5 FPS but empty streets
+
+npc_lod=2
+crowd_filter_aggressive=1
+# RAGE xml must also be 0.10: populationDensity/vehicleDensity/pedestrianDensity
+# This preset tag is for documentation — actual filter is VICTORY_NPC_LOD env var:
+# Set in your .bat: set VICTORY_NPC_LOD=2  (more aggressive than 1 — drops larger crowds, watch for missing storefront crowds)

@@ -24,6 +24,8 @@ set RUST_LOG=error
 set VICTORY_PIPELINE_BOOK=1
 set VICTORY_OVERLAY=hidden
 set VICTORY_CONSOLE=series-s
+:: Crowd — same ghost-town as ULTRA (0.10 in xml) + NPC_LOD filter — edit to 2 for even fewer peds
+set VICTORY_NPC_LOD=1
 
 :: --- CPU-MAX pools — force all 28 threads even if live.txt is stale ---
 set VIKTORY_WORK_POOL=28

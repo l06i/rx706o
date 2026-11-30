@@ -114,12 +114,14 @@
     <fsrSharpness value="0.5" />
   </Graphics>
 
-  <!-- Advanced — streaming / population density murdered -->
+  <!-- Advanced — streaming / population density MURDERED for CPU -->
   <Advanced>
-    <populationDensity value="0.30" />
-    <populationVariety value="0.30" />
-    <vehicleDensity value="0.30" />
-    <pedestrianDensity value="0.30" />
+    <populationDensity value="0.10" />
+    <populationVariety value="0.10" />
+    <vehicleDensity value="0.10" />
+    <pedestrianDensity value="0.10" />
+    <vehicleCount value="0.10" />
+    <pedCount value="0.10" />
     <shadowDistanceScale value="0.0" />
     <extendedShadowDistance value="0.0" />
     <highDetailStreamingWhileFlying value="false" />

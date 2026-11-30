@@ -36,7 +36,9 @@ set VICTORY_HOIST_CLAMPS=11
 :: Mesh batch — alt writers tested best on GCN
 set VICTORY_MESH_BATCH_WRITERS=alt
 :: Crowd cull — keeps buildings/props, drops crowds (indices<=36000, instances<=64)
+:: Set to 2 for ghost-town (+1 FPS) — may delete storefront crowds, see docs/cpu.md
 set VICTORY_NPC_LOD=1
+:: Crowd density via settings.xml — ULTRA is now 0.10 ghost town (was 0.30) — see configs/settings-4GB-ULTRA.xml Advanced/
 :: Light stand-in — fixes dark prison interiors + orange uniforms, no sun blowout
 set VICTORY_GI_STANDIN=0.075,0.068,0.06
 :: Quiet log — RUST_LOG=error saves CPU on Xeon
