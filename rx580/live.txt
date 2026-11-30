@@ -1,0 +1,26 @@
+# rx706o rx580/live.txt — active switches (hot-reloaded ~1 sec after save)
+# Start from ultra-low-4gb. Toggle in-game with Ctrl+Alt+1..9, hide with Ctrl+Alt+0
+# This file is the live state — presets/*.txt are the sources (Apply-Preset.ps1 merges them)
+
+# Base: ultra-low-4gb for RX570 4GB + 12GB RAM + Xeon 2680 v4
+diag_timers=0
+evict_throttle=1
+pool_reclaim=1
+tex_cap=512
+vram_gate=1024
+ei_merge=1
+ei_flat=1
+stamp_rebind=1
+no_evict_on_screen=1
+
+# Xeon 14C parallelism — use all 28 threads
+work_pool=28
+sync_pool=28
+
+# Low-RAM survival (12GB)
+copy_fast=1
+prep_cache_keep=1
+find_fix=1
+sync_needed=1
+
+# Keep existing switches when merging (ei_merge, etc preserved by Apply-Preset.ps1)

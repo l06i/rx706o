@@ -1,0 +1,38 @@
+# rx706o preset: cpu-max-14c — MAX CPU utilization for Xeon E5-2680 v4 (14C28T @3.3GHz)
+# Pushes every parallel knob to keep all 28 threads busy. Was 41% CPU / 0% GPU bottleneck — now target 65-85% total.
+# Merge: Apply-Preset.ps1 -Preset ultra-low-4gb -Preset cpu-max-14c
+# See docs/cpu.md for affinity/priority/BIOS steps — this preset alone won't max without them.
+
+# Thread pools — match your logical cores (28) — upstream 6-core default underuses Xeon
+work_pool=28
+sync_pool=28
+work_pool_enable=1
+sync_pool_enable=1
+
+# Sharding — split work across cores instead of main thread
+sharded_guards=1
+fast_guards=1
+multi_flight=1
+list_pool=1
+allocator_pool=1
+
+# Keep GPU fed while CPU prepares next frame — critical for Xeon
+overlap=1
+wait_less=1
+
+# Faster copies + keep prep cache — trade RAM for CPU (you have 12GB, be careful)
+copy_fast=1
+prep_cache_keep=1
+find_fix=1
+sync_needed=1
+
+# Indirect merge is CPU-saving too — keep on
+ei_merge=1
+ei_flat=1
+
+# Streaming — push more async work to workers, not main
+streaming_workers=14
+decompression_workers=14
+
+# Timer off — saves main-thread cycles
+diag_timers=0

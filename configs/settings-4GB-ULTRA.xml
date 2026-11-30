@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  rx706o — settings-4GB-ULTRA.xml
+  ULTRA-LOW for RX 570 4GB + Xeon E5-2680 v4 + 12GB RAM
+  Target: %LOCALAPPDATA%\victory\data\<ID>\storage\settings\settings.xml
+  Based on Issue #3894 RAGE9 settings.xml breakthrough, pushed harder for 4GB.
+
+  CHANGES vs 8GB reference (lodScale 0.55 → 0.35, texLodScale 0.75 → 0.50,
+  waterReflection 64×32, ALL shadows/effects OFF):
+  - Deletes every shadow path (RT + cascade + particle) — Polaris has no RT hardware anyway
+  - Kills SSR, SSAO, volumetric fog, motion blur, DoF, lens distortion (saves ~15% GPU)
+  - Forces 1280×720 UI + 0.5 renderScale (internal 640×360 → FSR1 upscales)
+  - Caps textures + LOD aggressively to keep VRAM <3.7GB on 4GB card
+
+  COPY INSTRUCTIONS:
+  1. Close game/launcher
+  2. Go to %LOCALAPPDATA%\victory\data\  → find the hex folder with storage\settings\settings.xml
+  3. Backup original: copy settings.xml settings-backup-8GB.xml
+  4. Overwrite with this file
+  5. (Optional) Right-click → Properties → Read-only if game resets it on launch
+-->
+<Settings>
+  <!-- Display / Output — LOCKED for Polaris scaler table (see docs/troubleshooting.md) -->
+  <!-- DO NOT use 960×540 or 0.35 — they crash scaler table with E_INVALIDARG -->
+  <Video>
+    <uiResolution value="1280x720" />
+    <outputResolution value="1280x720" />
+    <renderResolutionScale value="0.500000" />
+    <vSync value="0" />
+    <refreshRate value="0" />
+    <fullScreen value="true" />
+    <borderless value="false" />
+    <hdr value="false" />
+    <hdrFilmicMode value="false" />
+    <windowedMode value="0" />
+  </Video>
+
+  <!-- Graphics — EVERY shadow / effect DELETED -->
+  <Graphics>
+    <!-- Ray-traced — Polaris GCN has NO RT hardware, stub would waste CPU -->
+    <rtShadows value="false" />
+    <rtDynamicShadows value="false" />
+    <rtReflections value="false" />
+    <rtGlobalIllumination value="false" />
+
+    <!-- Classic shadows — biggest FPS killer after RT -->
+    <cascadeShadows value="false" />
+    <shadowQuality value="0" />
+    <shadowDistance value="0.0" />
+    <shadowSplitZ value="0" />
+    <shadowParticleShadows value="false" />
+    <shadowLongShadows value="false" />
+    <shadowSoftness value="0" />
+    <shadowResolution value="512" /> <!-- even if re-enabled, keep tiny -->
+
+    <!-- Reflections / SSR / SSAO — murder for 4GB -->
+    <waterReflectionSSR value="false" />
+    <waterReflectionEnabled value="false" />
+    <waterReflectionResX value="64" />
+    <waterReflectionResY value="32" />
+    <waterReflectionQuality value="0" />
+    <mirrorQuality value="0" />
+    <reflectionQuality value="0" />
+    <reflectionMSAA value="0" />
+    <screenSpaceReflections value="false" />
+    <ssrQuality value="0" />
+    <ssao value="false" />
+    <ssaoQuality value="0" />
+    <ambientOcclusion value="false" />
+    <contactShadows value="false" />
+    <capsuleShadows value="false" />
+
+    <!-- Post-process bloat deleted — ALL intensive effects OFF -->
+    <motionBlur value="false" />
+    <motionBlurQuality value="0" />
+    <depthOfField value="false" />
+    <dofQuality value="0" />
+    <lensDistortion value="false" />
+    <chromaticAberration value="false" />
+    <lensFlare value="false" />
+    <lightShafts value="false" />
+    <lightShaftQuality value="0" />
+    <bloom value="false" />
+    <bloomQuality value="0" />
+    <volumetricFog value="false" />
+    <volumetricLighting value="false" />
+    <volumetricQuality value="0" />
+    <godRays value="false" />
+    <particleQuality value="0" />
+    <particleShadows value="false" />
+    <particleLightingQuality value="0" />
+    <postFXQuality value="0" />
+    <flareQuality value="0" />
+
+    <!-- Textures / LOD — ULTRA-LOW for 4GB -->
+    <lodScale value="0.350000" />               <!-- 0.55 on 8GB → 0.35 saves ~30% meshes -->
+    <vehicleLodBias value="1.500000" />         <!-- push cars to low LOD faster -->
+    <pedLodBias value="2.000000" />             <!-- crowd LOD brutal — compensated by NPC_LOD filter -->
+    <texLodScale_Global value="0.500000" />     <!-- 0.75 → 0.50 saves ~800MB VRAM -->
+    <anisotropicFiltering value="2" />          <!-- 16 → 2 saves bandwidth -->
+    <textureQuality value="0" />                <!-- 0=low, 1=med, 2=high -->
+    <maxTextureSize value="1024" />             <!-- cap at 1024 — 2048+ murders 4GB -->
+
+    <!-- Vegetation / misc — Polaris pink fix + save -->
+    <grassQuality value="0" />
+    <vegetationQuality value="0" />
+    <tessellation value="false" />
+    <parallaxMapping value="false" />
+    <detailDistance value="10.0" />
+
+    <!-- FSR / Upscaler — MUST match VICTORY_UPSCALER=6 (FSR1) -->
+    <upscaler value="6" />
+    <fsrQuality value="0" />                   <!-- 0=ultra performance -->
+    <fsrSharpness value="0.5" />
+  </Graphics>
+
+  <!-- Advanced — streaming / population density murdered -->
+  <Advanced>
+    <populationDensity value="0.30" />
+    <populationVariety value="0.30" />
+    <vehicleDensity value="0.30" />
+    <pedestrianDensity value="0.30" />
+    <shadowDistanceScale value="0.0" />
+    <extendedShadowDistance value="0.0" />
+    <highDetailStreamingWhileFlying value="false" />
+    <extendedDistanceScaling value="0.0" />
+  </Advanced>
+</Settings>

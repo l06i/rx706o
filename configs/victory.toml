@@ -1,0 +1,21 @@
+# rx706o victory.toml — loader for VIctory-Hydra / VIctoryUnified style pipeline book
+# Used when VICTORY_PIPELINE_BOOK=1 (set in launch .bat)
+# Keeps only the ~4.3k pipelines game actually uses — avoids 83k pipeline explosion (hours + 4GB driver cache overflow)
+
+[loader]
+pipeline_book = 1
+skip_streamline = true   # FSR2 Streamline crashes on 4GB Polaris
+card_awake = false       # CARD_AWAKE off on AMD — saves VRAM watchdog
+
+[render]
+hair_strands = false     # strand hair = 500MB+ + heavy compute — off for 4GB
+vram_autotune = "4gb"    # Hydra 8GB autotune adapted for 4GB
+upscaler = "fsr1"
+render_scale = 0.5
+output = "1280x720"
+
+[memory]
+tex_cap = 512
+vram_gate_mb = 1024
+evict_throttle = "aggressive"
+pool_reclaim = "immediate"

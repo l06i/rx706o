@@ -1,0 +1,19 @@
+# rx706o preset: lowmem-4gb — survival for 12GB RAM + 4GB VRAM
+# Staging/eviction numbers from code: tex_cap=512 + vram_gate=1024 + aggressive pool reclaim
+# Written but not yet measured in-game — opt-in via Apply-Preset.ps1
+
+diag_timers=0
+evict_throttle=1
+pool_reclaim=1
+tex_cap=512
+vram_gate=1024
+staging_limit=512
+eviction_aggressive=1
+copy_fast=1
+prep_cache_keep=1
+find_fix=1
+sync_needed=1
+ei_merge=1
+ei_flat=1
+stamp_rebind=1
+no_evict_on_screen=1

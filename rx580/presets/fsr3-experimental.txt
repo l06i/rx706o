@@ -1,0 +1,24 @@
+# rx706o preset: fsr3-experimental — latest FSR 3.1 + 2× frame-gen on RX 570 4GB
+# Needs FidelityFX DLLs beside victory.exe (~40MB) — see docs/fsr.md
+# Pair with configs/settings-4GB-FSR3.xml + Launch_RX570_FSR3_EXPERIMENTAL.bat
+# 720p shadows OFF same as ultra — only upscaler path differs
+
+diag_timers=0
+evict_throttle=1
+pool_reclaim=1
+tex_cap=512
+vram_gate=1024
+ei_merge=1
+ei_flat=1
+stamp_rebind=1
+no_evict_on_screen=1
+# FSR 3.1
+fsr=3
+fsr_framegen=1
+framegen=1
+framegen_x=2
+fsr_version=3.1.2
+fidelityfx_dir=fidelityfx
+# Xeon threads still needed
+work_pool=28
+sync_pool=28

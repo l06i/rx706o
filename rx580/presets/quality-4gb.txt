@@ -1,0 +1,14 @@
+# rx706o preset: quality-4gb — same 720p shadows OFF as ultra, just higher LOD for less pop-in
+# ~10% slower — renamed from balanced-4gb for clarity
+# Still 720p, no shadows, no heavy effects — only lodScale 0.35→0.45 / texLod 0.50→0.65
+diag_timers=0
+evict_throttle=0
+pool_reclaim=0
+tex_cap=768
+vram_gate=1280
+ei_merge=1
+ei_flat=1
+stamp_rebind=1
+no_evict_on_screen=1
+copy_fast=1
+prep_cache_keep=1

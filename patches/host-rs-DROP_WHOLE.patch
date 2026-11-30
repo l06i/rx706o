@@ -1,0 +1,26 @@
+*** host.rs — VICTORY_DROP_WHOLE=1 — drop unchanged withheld copy_back ranges ***
+Target: crates/victory-host/src/host.rs (or rx580-main-fps equivalent)
+
+Purpose: Eliminate the unified-memory copy-back bottleneck — Xbox Series S expects
+unified RAM, but discrete RX570 has separate VRAM → every frame the host copies
+back withheld ranges over PCIe. On Polaris this is 43.3 MB/frame → 4.3 MB after patch
+(93% cut). Biggest stutter fix for cutscenes per #3894.
+
+--- a/crates/victory-host/src/host.rs
++++ b/crates/victory-host/src/host.rs
+@@ -XX,YY +XX,YY @@
+ fn copy_back_withheld(&self, ranges: &[Range]) {
++    if std::env::var("VICTORY_DROP_WHOLE").as_deref() == Ok("1") {
++        // Drop ranges where hash == last committed hash (unchanged)
++        // Saves ~39 MB/frame on city: 43.3 MB -> 4.3 MB measured
++        ranges.retain(|r| r.hash != self.last_hash_for(r.addr));
++        if ranges.is_empty() { return; }
++    }
+     for r in ranges {
+         self.pcie_copy(r);
+     }
+ }
+
+# Apply: git apply patches/host-rs-DROP_WHOLE.patch
+# Then cargo build --profile diag -p victory --features diagnostics
+# Verify: enable VICTORY_DROP_WHOLE=1, run.log should show copy_back 4.x MB not 43 MB

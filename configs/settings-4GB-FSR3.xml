@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  rx706o — settings-4GB-FSR3.xml
+  720p + shadows ENTIRELY DELETED — tuned to test latest FSR 3.1
+  Same kills as ULTRA, but with FSR3-friendly flags.
+
+  Install: %LOCALAPPDATA%\victory\data\<ID>\storage\settings\settings.xml
+  Pair with scripts/Launch_RX570_FSR3_EXPERIMENTAL.bat — requires FidelityFX DLLs (~40MB).
+
+  Notes:
+  - 720p LOCKED (1280×720 @ 0.5 scale = 640×360 internal). Don't raise — 4GB will overflow.
+  - Shadows OFF entirely (no RT, no cascade, no contact). Polaris can't do RT; stubs waste CPU+VRAM.
+  - FSR3 needs VICTORY_UPSCALER mapped to FSR path + FidelityFX DLLs beside victory.exe
+  - Frame-gen 2× doubles *shown* FPS but needs 30+ rendered FPS to avoid trails — you render ~3-6 FPS, so expect smear in fast turns.
+-->
+<Settings>
+  <Video>
+    <uiResolution value="1280x720" />
+    <outputResolution value="1280x720" />
+    <renderResolutionScale value="0.500000" />
+    <vSync value="0" />
+    <hdr value="false" />
+    <hdrFilmicMode value="false" />
+  </Video>
+
+  <Graphics>
+    <!-- Shadows DELETED -->
+    <rtShadows value="false" />
+    <rtDynamicShadows value="false" />
+    <rtReflections value="false" />
+    <rtGlobalIllumination value="false" />
+    <cascadeShadows value="false" />
+    <shadowQuality value="0" />
+    <shadowDistance value="0.0" />
+    <shadowParticleShadows value="false" />
+    <shadowLongShadows value="false" />
+    <contactShadows value="false" />
+    <capsuleShadows value="false" />
+
+    <!-- Intensive effects OFF — FSR3 needs clean base to upscale -->
+    <waterReflectionSSR value="false" />
+    <waterReflectionResX value="64" />
+    <waterReflectionResY value="32" />
+    <screenSpaceReflections value="false" />
+    <ssao value="false" />
+    <ambientOcclusion value="false" />
+    <motionBlur value="false" />        <!-- blur fights FSR3 motion vectors — keep OFF -->
+    <depthOfField value="false" />
+    <volumetricFog value="false" />
+    <volumetricLighting value="false" />
+    <lightShafts value="false" />
+    <bloom value="false" />
+    <lensDistortion value="false" />
+    <chromaticAberration value="false" />
+    <tessellation value="false" />
+
+    <particleQuality value="0" />
+    <particleShadows value="false" />
+    <postFXQuality value="0" />
+
+    <!-- LOD for 4GB + FSR3 -->
+    <lodScale value="0.350000" />
+    <vehicleLodBias value="1.500000" />
+    <pedLodBias value="2.000000" />
+    <texLodScale_Global value="0.500000" />
+    <anisotropicFiltering value="2" />
+    <textureQuality value="0" />
+    <maxTextureSize value="1024" />
+    <grassQuality value="0" />
+    <vegetationQuality value="0" />
+
+    <!-- FSR3 — Quality perf preset, matched to VICTORY_FSR_FRAMEGEN -->
+    <upscaler value="3" />              <!-- 3 = FSR3 path on VIctory-AMD/forkAMD variants; falls back to 6 (FSR1) if not supported -->
+    <fsrQuality value="0" />            <!-- 0=perf, 1=balanced, 2=quality -->
+    <fsrSharpness value="0.7" />
+    <frameGeneration value="1" />        <!-- FSR3 FG 2× — needs FidelityFX DLL -->
+  </Graphics>
+
+  <Advanced>
+    <populationDensity value="0.30" />
+    <populationVariety value="0.30" />
+    <vehicleDensity value="0.30" />
+    <pedestrianDensity value="0.30" />
+    <shadowDistanceScale value="0.0" />
+    <extendedShadowDistance value="0.0" />
+  </Advanced>
+</Settings>
