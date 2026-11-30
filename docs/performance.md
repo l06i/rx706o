@@ -7,14 +7,14 @@ Measured baseline (Meltan255 rx580-main-fps, diag build, Series S, 720p, FSR ult
 
 Your rig target with ULTRA: ~180 ms ground (~5.5 FPS), ~320 ms street (~3.1 FPS).
 
-## Env vars (launch .bat)
+## Env vars (launch .bat) — all 720p, shadows deleted
 
 | Var | Value | Why |
 |-----|-------|-----|
 | `VICTORY_DROP_WHOLE` | 1 | Drops unchanged copy_back ranges: 43.3 MB → 4.3 MB/frame (93%). #1 stutter fix on cutscenes. host.rs patch. |
-| `VICTORY_RENDER_SCALE` | 0.5 | Internal res 640×360 → FSR1→720p. 0.35 crashes scaler table (#3809). |
-| `VICTORY_OUTPUT` | 1280x720 | 960×540 also crashes. Must be 720p on Polaris. |
-| `VICTORY_UPSCALER` | 6 | 6=FSR1 (stable). FSR2/3 black artifacts on GCN. |
+| `VICTORY_RENDER_SCALE` | 0.5 | Internal 640×360 → upscaler→720p. 0.35 crashes scaler table (#3809). |
+| `VICTORY_OUTPUT` | 1280x720 | 960×540 also crashes. **MUST stay 720p on Polaris + 4GB.** |
+| `VICTORY_UPSCALER` | 6 (FSR1) / 3 (FSR3) | **6=FSR1 stable (default). 3=FSR3 experimental via FidelityFX DLLs.** See `docs/fsr.md`. FSR1 = no artifacts; FSR3 = 2× frame-gen but trails at ~3 FPS. |
 | `VICTORY_OVERLAP` | 1 | Allow GPU overlap submits — CPU-bound, keep GPU fed |
 | `VICTORY_WAIT_LESS` | 1 | Don't spin-wait on GPU fence — frees Xeon cores |
 | `VICTORY_HOIST_CLAMPS` | 11 | **Fixes `0x80070057` at Stefanie office door + TDR**. 7 fails, 11 works. |
@@ -24,6 +24,7 @@ Your rig target with ULTRA: ~180 ms ground (~5.5 FPS), ~320 ms street (~3.1 FPS)
 | `VICTORY_PIPELINE_BOOK` | 1 | Only prepare ~4.3k used pipelines, not ~83k (would overflow 4GB driver cache + hours). |
 | `RUST_LOG` | error | Less log = less CPU |
 | `VICTORY_CONSOLE` | series-s | Series S profile uses less RAM than X |
+| `VICTORY_FSR` / `VICTORY_FSR_FRAMEGEN` | 3 / 1 | FSR3.1 + 2× frame-gen (FidelityFX DLLs needed). See `docs/fsr.md`. |
 
 ## live.txt switches
 

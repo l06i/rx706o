@@ -1,14 +1,15 @@
 @echo off
 setlocal
-title VIctory RX570 4GB BALANCED — l06i/rx706o
+title VIctory RX570 4GB QUALITY — 720p shadows OFF — l06i/rx706o
 color 0B
 echo ============================================================
-echo  VIctory RX 570 4GB BALANCED — slightly prettier, ~10% slower
-echo  Use ULTRA for max FPS, this for less pop-in
+echo  VIctory RX 570 4GB QUALITY — 720p, shadows OFF, less pop-in
+echo  SAME 720p + no shadows as ULTRA — only higher LOD/textures
+echo  ~10%% slower — use ULTRA for max FPS
 echo ============================================================
 echo.
 
-:: Same Polaris fixes as ULTRA, but slightly relaxed LOD/textures via RAGE xml
+:: 720p locked, every shadow/intensive effect OFF — same kills as ULTRA
 set VICTORY_DROP_WHOLE=1
 set VICTORY_RENDER_SCALE=0.5
 set VICTORY_OUTPUT=1280x720
@@ -24,9 +25,9 @@ set VICTORY_PIPELINE_BOOK=1
 set VICTORY_OVERLAY=hidden
 set VICTORY_CONSOLE=series-s
 
-:: Balanced VRAM — allow 768 for slightly sharper textures (watch VRAM!)
+:: SAME core kills, but allow 768 tex for slightly sharper (still 720p no shadows)
 set VICTORY_TEX_CAP=768
-set VICTORY_VRAM_GATE=1024
+set VICTORY_VRAM_GATE=1280
 set VICTORY_EVICT_THROTTLE=1
 set VICTORY_POOL_RECLAIM=0
 set VIKTORY_WORK_POOL=28
@@ -51,8 +52,8 @@ if not defined GAME_EXE (
   exit /b 1
 )
 
-echo [LAUNCH] Balanced preset — paired with configs/settings-4GB-Balanced.xml
-echo [TIP] Overlay Ctrl+Alt+0. Close browsers to save RAM.
+echo [LAUNCH] QUALITY — paired with configs/settings-4GB-QUALITY.xml (720p no shadows, LOD 0.45)
+echo [TIP] ULTRA and QUALITY both kill shadows; QUALITY just pops less. Overlay Ctrl+Alt+0.
 echo.
 "%VICTORY_EXE%" run --execute "%GAME_EXE%"
 echo Exit %errorlevel%

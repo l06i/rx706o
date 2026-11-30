@@ -58,25 +58,39 @@
     <waterReflectionEnabled value="false" />
     <waterReflectionResX value="64" />
     <waterReflectionResY value="32" />
+    <waterReflectionQuality value="0" />
+    <mirrorQuality value="0" />
+    <reflectionQuality value="0" />
+    <reflectionMSAA value="0" />
     <screenSpaceReflections value="false" />
+    <ssrQuality value="0" />
     <ssao value="false" />
     <ssaoQuality value="0" />
     <ambientOcclusion value="false" />
+    <contactShadows value="false" />
+    <capsuleShadows value="false" />
 
-    <!-- Post-process bloat deleted -->
+    <!-- Post-process bloat deleted — ALL intensive effects OFF -->
     <motionBlur value="false" />
     <motionBlurQuality value="0" />
     <depthOfField value="false" />
+    <dofQuality value="0" />
     <lensDistortion value="false" />
     <chromaticAberration value="false" />
     <lensFlare value="false" />
     <lightShafts value="false" />
+    <lightShaftQuality value="0" />
     <bloom value="false" />
+    <bloomQuality value="0" />
     <volumetricFog value="false" />
     <volumetricLighting value="false" />
+    <volumetricQuality value="0" />
+    <godRays value="false" />
     <particleQuality value="0" />
     <particleShadows value="false" />
+    <particleLightingQuality value="0" />
     <postFXQuality value="0" />
+    <flareQuality value="0" />
 
     <!-- Textures / LOD — ULTRA-LOW for 4GB -->
     <lodScale value="0.350000" />               <!-- 0.55 on 8GB → 0.35 saves ~30% meshes -->

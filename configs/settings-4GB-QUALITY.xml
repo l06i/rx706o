@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  rx706o — settings-4GB-Balanced.xml
-  BALANCED for RX 570 4GB — a touch prettier than ULTRA, ~10% slower.
-  Shadows still OFF (no RT), but LOD/textures relaxed slightly.
+  rx706o — settings-4GB-QUALITY.xml (was Balanced)
+  QUALITY = same 720p + shadows ENTIRELY DELETED as ULTRA, just slightly higher LOD/textures.
+  Not higher res, not prettier shadows — only less pop-in. ~10% slower than ULTRA.
 
   Use if ULTRA looks too blurry/poppy and you can tolerate ~0.3 FPS loss.
 
   Install same as ULTRA: %LOCALAPPDATA%\victory\data\<ID>\storage\settings\settings.xml
+  STILL 720p — DO NOT set 1080p, will overflow 4GB.
 -->
 <Settings>
   <Video>
@@ -19,29 +20,44 @@
   </Video>
 
   <Graphics>
+    <!-- Shadows ENTIRELY deleted — same as ULTRA -->
     <rtShadows value="false" />
     <rtDynamicShadows value="false" />
+    <rtReflections value="false" />
+    <rtGlobalIllumination value="false" />
     <cascadeShadows value="false" />
     <shadowQuality value="0" />
     <shadowDistance value="0.0" />
+    <shadowSplitZ value="0" />
     <shadowParticleShadows value="false" />
     <shadowLongShadows value="false" />
+    <contactShadows value="false" />
+    <capsuleShadows value="false" />
 
+    <!-- Heavy effects OFF -->
     <waterReflectionSSR value="false" />
+    <waterReflectionEnabled value="false" />
     <waterReflectionResX value="128" />
     <waterReflectionResY value="64" />
     <screenSpaceReflections value="false" />
     <ssao value="false" />
     <ssaoQuality value="0" />
-
+    <ambientOcclusion value="false" />
     <motionBlur value="false" />
     <depthOfField value="false" />
     <volumetricFog value="false" />
     <volumetricLighting value="false" />
+    <lightShafts value="false" />
+    <bloom value="false" />
+
     <particleQuality value="1" />
     <particleShadows value="false" />
+    <lensDistortion value="false" />
+    <chromaticAberration value="false" />
+    <tessellation value="false" />
+    <parallaxMapping value="false" />
 
-    <!-- Balanced LOD — still low but less pop-in -->
+    <!-- Quality LOD — still 720p/low but less pop-in -->
     <lodScale value="0.450000" />
     <vehicleLodBias value="1.000000" />
     <pedLodBias value="1.000000" />
@@ -52,10 +68,10 @@
 
     <grassQuality value="1" />
     <vegetationQuality value="1" />
-    <tessellation value="false" />
 
     <upscaler value="6" />
     <fsrQuality value="0" />
+    <fsrSharpness value="0.5" />
   </Graphics>
 
   <Advanced>
@@ -64,5 +80,6 @@
     <vehicleDensity value="0.50" />
     <pedestrianDensity value="0.50" />
     <shadowDistanceScale value="0.0" />
+    <extendedShadowDistance value="0.0" />
   </Advanced>
 </Settings>
