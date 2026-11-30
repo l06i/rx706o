@@ -62,7 +62,7 @@
     <vehicleLodBias value="1.000000" />
     <pedLodBias value="1.000000" />
     <texLodScale_Global value="0.650000" />
-    <anisotropicFiltering value="4" />
+    <anisotropicFiltering value="0" /> <!-- OFF -->
     <textureQuality value="1" />
     <maxTextureSize value="1024" />
 

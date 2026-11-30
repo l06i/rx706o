@@ -63,7 +63,7 @@
     <vehicleLodBias value="1.500000" />
     <pedLodBias value="2.000000" />
     <texLodScale_Global value="0.500000" />
-    <anisotropicFiltering value="2" />
+    <anisotropicFiltering value="0" /> <!-- OFF — was 16, saves bandwidth + VRAM, ground textures blurry but OK at 720p -->
     <textureQuality value="0" />
     <maxTextureSize value="1024" />
     <grassQuality value="0" />

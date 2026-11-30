@@ -97,7 +97,7 @@
     <vehicleLodBias value="1.500000" />         <!-- push cars to low LOD faster -->
     <pedLodBias value="2.000000" />             <!-- crowd LOD brutal — compensated by NPC_LOD filter -->
     <texLodScale_Global value="0.500000" />     <!-- 0.75 → 0.50 saves ~800MB VRAM -->
-    <anisotropicFiltering value="2" />          <!-- 16 → 2 saves bandwidth -->
+    <anisotropicFiltering value="0" /> <!-- OFF — was 16, saves bandwidth + VRAM, ground textures blurry but OK at 720p -->
     <textureQuality value="0" />                <!-- 0=low, 1=med, 2=high -->
     <maxTextureSize value="1024" />             <!-- cap at 1024 — 2048+ murders 4GB -->
 
