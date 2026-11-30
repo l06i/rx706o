@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  rx706o — settings-4GB-Balanced.xml
+  BALANCED for RX 570 4GB — a touch prettier than ULTRA, ~10% slower.
+  Shadows still OFF (no RT), but LOD/textures relaxed slightly.
+
+  Use if ULTRA looks too blurry/poppy and you can tolerate ~0.3 FPS loss.
+
+  Install same as ULTRA: %LOCALAPPDATA%\victory\data\<ID>\storage\settings\settings.xml
+-->
+<Settings>
+  <Video>
+    <uiResolution value="1280x720" />
+    <outputResolution value="1280x720" />
+    <renderResolutionScale value="0.500000" />
+    <vSync value="0" />
+    <hdr value="false" />
+    <hdrFilmicMode value="false" />
+  </Video>
+
+  <Graphics>
+    <rtShadows value="false" />
+    <rtDynamicShadows value="false" />
+    <cascadeShadows value="false" />
+    <shadowQuality value="0" />
+    <shadowDistance value="0.0" />
+    <shadowParticleShadows value="false" />
+    <shadowLongShadows value="false" />
+
+    <waterReflectionSSR value="false" />
+    <waterReflectionResX value="128" />
+    <waterReflectionResY value="64" />
+    <screenSpaceReflections value="false" />
+    <ssao value="false" />
+    <ssaoQuality value="0" />
+
+    <motionBlur value="false" />
+    <depthOfField value="false" />
+    <volumetricFog value="false" />
+    <volumetricLighting value="false" />
+    <particleQuality value="1" />
+    <particleShadows value="false" />
+
+    <!-- Balanced LOD — still low but less pop-in -->
+    <lodScale value="0.450000" />
+    <vehicleLodBias value="1.000000" />
+    <pedLodBias value="1.000000" />
+    <texLodScale_Global value="0.650000" />
+    <anisotropicFiltering value="4" />
+    <textureQuality value="1" />
+    <maxTextureSize value="1024" />
+
+    <grassQuality value="1" />
+    <vegetationQuality value="1" />
+    <tessellation value="false" />
+
+    <upscaler value="6" />
+    <fsrQuality value="0" />
+  </Graphics>
+
+  <Advanced>
+    <populationDensity value="0.50" />
+    <populationVariety value="0.50" />
+    <vehicleDensity value="0.50" />
+    <pedestrianDensity value="0.50" />
+    <shadowDistanceScale value="0.0" />
+  </Advanced>
+</Settings>

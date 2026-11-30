@@ -1,0 +1,16 @@
+# rx706o preset: fast — upstream fast.txt (safe + work_pool + sync_pool etc)
+# Opt-in unmeasured switches — test on hardware before shipping
+diag_timers=0
+evict_throttle=1
+pool_reclaim=1
+tex_cap=1024
+vram_gate=2048
+work_pool=1
+sync_pool=1
+fast_guards=1
+copy_fast=1
+prep_cache_keep=1
+find_fix=1
+sync_needed=1
+ei_merge=1
+ei_flat=1

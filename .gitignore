@@ -1,0 +1,18 @@
+# rx706o .gitignore
+target/
+*.log
+crashes.log
+run.log
+*.orig
+rx580/live.txt.orig
+launcher/OldWolf*.exe
+*.zip
+*.7z
+D3D12Core.dll
+*.pdb
+.vs/
+.vscode/
+AMDCache/
+DxCache/
+shader_cache/
+pipeline_book/

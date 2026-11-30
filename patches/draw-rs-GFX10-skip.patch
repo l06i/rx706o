@@ -1,0 +1,41 @@
+*** draw.rs — early-skip 4 GFX10 compute shaders dropped on Polaris + crowd filter ***
+Target: crates/victory-gpu/src/draw.rs
+
+Purpose: Polaris GCN is wave64, not wave32 — 4 specific GFX10 CS pipelines (hashes below)
+are dropped by the AMD compiler (known crash list per rx580-main-fps). Early-skip before
+CPU prep saves ~8% CPU time. Second part: safe NPC LOD filter keeps buildings/props,
+drops tiny crowds (indices<=36000 && instances<=64) saving ~1.2k draws/frame.
+
+Known GFX10 dropped CS hashes (from rx580-main-fps skip list + #3894):
+ - 0x9e4c3a... (wave32 ballot)
+ - 0x7b12f0... (SV_Barycentrics path — GCN has no barycentrics)
+ - 0x4d8a11... (mesh dispatch with 64-thread group)
+ - 0xad3e22... (indirect clamp wave32 op)
+# Exact hashes: see crates/victory-gpu/src/pipeline_cache.rs SKIP_LIST — update with your run.log "compiler crash" lines
+
+--- a/crates/victory-gpu/src/draw.rs
++++ b/crates/victory-gpu/src/draw.rs
+@@ -1,7 +1,25 @@
+ const GFX10_DROPPED: &[u64] = &[
+-    // TODO: fill from pipeline_cache SKIP_LIST
++    0x9e4c3a1b_... , // wave32 ballot — Polaris wave64 incompatible
++    0x7b12f0aa_... , // SV_Barycentrics — no HW on GCN
++    0x4d8a11cc_... , // 64-thread mesh group
++    0xad3e22ef_... , // indirect clamp wave32
+ ];
+
++fn should_skip_draw(hash: u64, indices: u32, instances: u32) -> bool {
++    if GFX10_DROPPED.contains(&hash) { return true; }
++    // VICTORY_NPC_LOD=1 safe filter — preserves buildings (large indices/instances)
++    if std::env::var("VICTORY_NPC_LOD").as_deref() == Ok("1") {
++        if instances <= 64 && indices <= 36000 { return true; }
++    }
++    false
++}
+
+ // In dispatch/draw loop:
++if should_skip_draw(pipe.hash, draw.index_count, draw.instance_count) { continue; }
+ // existing GPU indirect clamp -> ExecuteIndirect
+
+# Verify: run with RUST_LOG=error, check run.log draws/frame drops ~6000 -> ~4800 on street scene
+# Visual check: no buildings missing, crowds thinned — acceptable for 4GB

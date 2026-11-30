@@ -1,0 +1,14 @@
+# rx706o preset: xeon-14c — unlock all 28 threads on Xeon E5-2680 v4 (14C28T @3.3GHz)
+# Default rx580-main-fps is tuned for 6-core Intel; this spreads work across your Xeon
+# Merge with ultra-low: Apply-Preset.ps1 -Preset ultra-low-4gb -Preset xeon-14c
+
+work_pool=28
+sync_pool=28
+multi_flight=1
+list_pool=1
+allocator_pool=1
+sharded_guards=1
+# Broadwell has slower single-thread — parallelize everything
+work_pool_enable=1
+sync_pool_enable=1
+fast_guards=1

@@ -1,0 +1,8 @@
+# rx706o preset: safe — upstream safe.txt (diag off, evict throttle, 1024 cap)
+# From victory-rx580-better — kept for reference. For 4GB use ultra-low-4gb instead.
+diag_timers=0
+evict_throttle=1
+pool_reclaim=1
+tex_cap=1024
+vram_gate=2048
+stamp_rebind=1
